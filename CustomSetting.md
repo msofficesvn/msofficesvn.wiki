@@ -1,12 +1,12 @@
-# Customization #
+# MSOfficeSVN customization guide
 
-## Shortcut key setting ##
+## Shortcut key settings
 
-### Excel ###
+### Excel
 
 1. Exit Excel.
 
-2. Set the value of ShortcutKeyOnOff key to 1 in [ShortcutKey](ShortcutKey.md) section of excelsvn.ini that is copied in installing.
+2. Set the value of `ShortcutKeyOnOff` key to 1 in the `[ShortcutKey]` section of `excelsvn.ini` that has been copied during installation.
 ```
 [ShortcutKey]
 ShortcutKeyOnOff=1
@@ -25,24 +25,19 @@ Add="+^{a}"
 Explorer="+^{e}"
 ```
 
-"+" means Shift key and "^" means Ctrl key. The alphabet that is braced by {} means the alphabet key. In the above example, Update command is performed when the "Shift" key, "Ctrl" key and "u" keys are pressed at the same time.
+`+` means `Shift` key and `^` means `Ctrl` key. The alphabet that is braced by {} means the alphabet key.\
+In the above example, the `Update` command is triggered when the `Shift` key, `Ctrl` key and `u` keys are pressed at the same time.
 
-Refer to [dev\_ExcelOnKey](Developers/dev_ExcelOnKey.md) about key notation.
+Refer to [dev\_ExcelOnKey](Developers/dev_ExcelOnKey) about key notation.
 
-If you don't wish to assign some shortcut keys, remove them or comment them out. Insert the ";" at the top of the line to comment it out.
+4. Re-start Excel and confirm that shortcut keys work.
 
-> (Example) In the case that disable the shortcut key for Update command.
-```
-;Update="+^{u}"
-```
 
-4. Start Excel and confirm that shortcut keys work.
-
-### Word ###
+### Word
 
 1. Exit Word.
 
-2. Set the value of ShortcutKeyOnOff key to 1, and the value of Registered key to 0 in [ShortcutKey](ShortcutKey.md) section of wordsvn.ini that is copied in installing.
+2. Set the value of `ShortcutKeyOnOff` key to 1, and the value of `Registered` key to 0 in the `[ShortcutKey]` section of `wordsvn.ini` that has been copied during installation.
 ```
 [ShortcutKey]
 ShortcutKeyOnOff=1
@@ -61,23 +56,50 @@ Commit1=256
 Commit2=512
 Commit3=73
 
-(snip)
+...
 ```
 
-Assign shortcut key codes to <Command Name><No.> keys.
+Assign shortcut key codes to `<Command Name><No.>` keys.
 
-> (Example) In the above example, Update command is performed when the "Shift" key, "Ctrl" key and "u" keys are pressed at the same time.
+In the above example, the `Update` command is triggered when the `Shift` key, `Ctrl` key and `u` keys are pressed at the same time.
 | Key | Key code |
 |:----|:---------|
 | Shift | 256 |
 | Ctrl | 512 |
 | u | 85 |
 
-Refer to [dev\_WordKeyCode](Developers/dev_WordKeyCode.md) about key code.
+Refer to [dev\_WordKeyCode](Developers/dev_WordKeyCode) about key codes.
 
-If you don't wish to assign some shortcut keys, remove them or comment them out. Insert the ";" at the top of the line to comment it out.
+4. Re-start Word and confirm that shortcut keys work.
 
-> (Example) In the case that disable the shortcut key for Update command.
+5. If you wish to change the shortcut key assignment furthermore, make sure to set the value of `Registered` to 0 in the `[ShortcutKey]` section of `wordsvn.ini` **before you start Word**. The value of `Registered` is set to 1 when you start Word and shortcut key assignment is registered. If the value is not 0, the shortcut key assignment is considered already registered, thus not applied.
+
+
+## Clear the shortcut keys assignment
+
+### Excel
+
+1. Exit Excel.
+
+2. **EITHER** remove or comment out the line(s) corresponding to the shortcut you want to disable.
+```
+;Update="+^{u}"
+```
+
+3. **OR** set the value of `ShortcutKeyOnOff` key to 0 in the `[ShortcutKey]` section of `excelsvn.ini` that has been copied during installation.
+```
+[ShortcutKey]
+ShortcutKeyOnOff=0
+```
+
+4. Re-start Excel and confirm that shortcut keys are disabled or that originally assigned functions are invoked.
+
+
+### Word ###
+
+1. Exit Word.
+
+2. **EITHER** remove or comment out the line(s) corresponding to the shortcut you want to disable.
 ```
 ;Shift+Ctrl+u
 ;Update1=256
@@ -85,48 +107,56 @@ If you don't wish to assign some shortcut keys, remove them or comment them out.
 ;Update3=85
 ```
 
-4. Start Word and confirm that shortcut keys work.
-
-5. If you wish to change the shortcut key assignment furthermore, make sure to set the value of Registered key to 0 in [ShortcutKey](ShortcutKey.md) section of wordsvn.ini before you start Word. The value of Registered key is set to 1 when you start Word and shortcut key assignment is registered. If the value is not 0, The shortcut key assignment is not registered when you start Word.
-
-## Clear the shortcut key assignment ##
-
-### Excel ###
-
-1. Exit Excel.
-
-2. Set the value of ShortcutKeyOnOff key to 0 in [ShortcutKey](ShortcutKey.md) section of excelsvn.ini that is copied in installing.
-```
-[ShortcutKey]
-ShortcutKeyOnOff=0
-```
-
-3. Start Excel and confirm that shortcut keys are disabled or originally assigned functions are invoked.
-
-### Word ###
-
-1. Exit Word.
-
-2. Set the value of ShortcutKeyOnOff key to 0, and the value of Registered key to 0 in [ShortcutKey](ShortcutKey.md) section of wordsvn.ini that is copied in installing.
-
+3. **OR** set the value of `ShortcutKeyOnOff` key to 0, and the value of `Registered` key to 0 in the `[ShortcutKey]` section of `wordsvn.ini` that has been copied during installation.
 ```
 [ShortcutKey]
 ShortcutKeyOnOff=0
 Registered=0
 ```
 
-3. Start Word and confirm that shortcut keys are disabled or originally assigned functions are invoked.
+4. Re-start Word and confirm that shortcut keys are disabled or that originally assigned functions are invoked.
 
-## Option Setting ##
 
-### Turn on/off displaying a message asking data file saving in performing commands ###
+## Needs-lock detection (Auto-lock) settings
 
-#### Excel ####
+### Excel
 
-1. Set the value of DispAskSaveModMsg key in [Configuration](Configuration.md) section of excelsvn.ini.
-| The value of DispAskSaveModMsg key | Description |
+```
+[ActiveContent]
+AutoLock=1
+```
+
+| Key | Description |
+|:----|:------------|
+| AutoLock | 1: auto-lock ON, 0: auto-lock OFF |
+
+
+### Word
+
+```
+[ActiveContent]
+AutoLock=1
+AutoLockCheckInterval=3
+```
+
+| Key | Description |
+|:----|:------------|
+| AutoLock | 1: auto-lock ON, 0: auto-lock OFF |
+| AutoLockCheckInterval| File status check interval setting for auto-lock. 1 second to 60 seconds available.　|
+
+
+### PowerPoint
+
+This feature is not supported in PowerPoint.
+
+
+## Turn on/off the message asking data file saving while performing a command
+
+Equally applicable for Excel and Word: Set the value of `DispAskSaveModMsg` key in the `[Configuration]` section of `excelsvn.ini` and/or `wordsvn.ini`.
+
+| The value of `DispAskSaveModMsg` key | Description |
 |:-----------------------------------|:------------|
-| 0 | Not display a message |
+| 0 | Don't display a message |
 | 1 | Display a message |
 
 ```
@@ -134,27 +164,23 @@ Registered=0
 DispAskSaveModMsg=1
 ```
 
-#### Word ####
 
-Set up wordsvn.ini as in the case of Excel.
+## Turn on/off closing and reopening the data file in performing commit command
 
-## Turn on/off closing and reopening the data file in performing commit command ##
+Equally applicable for Excel and Word: Set the value of `CiCloseReopenFile` key in the `[Configuration]` section of `excelsvn.ini` and/or `wordsvn.ini`.
 
-#### Excel ####
-
-1. Set the value of CiCloseReopenFile key in [Configuration](Configuration.md) section of excelsvn.ini.
-| The value of CiCloseReopenFile key | Description |
+| The value of `CiCloseReopenFile` key | Description |
 |:-----------------------------------|:------------|
-| 0 | Not close and reopen the data file in performing commit |
+| 0 | Don't close and reopen the data file in performing commit |
 | 1 | Close and reopen the data file in performing commit |
-| 2 | Close and reopen the data file that has svn:needs-lock property in performing commit, and not do that for the data file that has no svn:needs-lock property |
+| 2 | Close and reopen the data file in performing commit, but only if it has the svn:needs-lock property |
 
-FileNameCharEncoding key is used by add-in when the following value is set.
+`FileNameCharEncoding` key is used by add-in when the following value is set.
 ```
 CiCloseReopenFile=2
 ```
 
-If you wish to use a language other than "iso-8859-1"(Western European) for the data file name, try to set the character set value to FileNameCharEncoding key. (Sorry, I'm not sure wether they realy work or not.)
+If you wish to use a language other than "iso-8859-1" (Western European) for the data file name, try to set the character set value to `FileNameCharEncoding` key. (Sorry, I'm not sure wether they realy work or not.)
 
 | big5 |
 |:-----|
@@ -186,17 +212,12 @@ FileNameCharEncoding="iso-8859-1"
 CiCloseReopenFile=0
 ```
 
-#### Word ####
 
-Set up wordsvn.ini as in the case of Excel.
+## Turn on/off auto closing of the progress dialog box in the end of performing Update and Commit
 
-### Turn on/off auto closing of the progress dialog box in the end of performing [Update](SVN.md), [Commit](SVN.md) ###
+Equally applicable for Excel and Word: Set the value of `CiAutoCloseProgressDlg` key in the `[Configuration]` section of `excelsvn.ini` and/or `wordsvn.ini`.
 
-#### Excel ####
-
-Set the value of CiAutoCloseProgressDlg key in [Configuration](Configuration.md) section of excelsvn.ini.
-
-| The value of CiAutoCloseProgressDlg key | Description |
+| The value of `CiAutoCloseProgressDlg` key | Description |
 |:----------------------------------------|:------------|
 | 0 | don't close the dialog automatically |
 | 1 | auto close if no errors |
@@ -208,37 +229,3 @@ Set the value of CiAutoCloseProgressDlg key in [Configuration](Configuration.md)
 [Configuration]
 CiAutoCloseProgressDlg=3
 ```
-
-#### Word ####
-
-Set up wordsvn.ini as in the case of Excel.
-
-## autolock function settings ##
-
-### Excel ###
-
-```
-[ActiveContent]
-AutoLock=1
-```
-
-| Key | Description |
-|:----|:------------|
-| AutoLock | 1:auto-lock ON、0:auto-lock OFF |
-
-### Word ###
-
-```
-[ActiveContent]
-AutoLock=1
-AutoLockCheckInterval=3
-```
-
-| Key | Description |
-|:----|:------------|
-| AutoLock | 1:auto-lock ON、0:auto-lock OFF |
-| AutoLockCheckInterval| File status check interval setting for auto-lock. 1second to 60 seconds available.　|
-
-### PowerPoint ###
-
-Not support auto-lock.

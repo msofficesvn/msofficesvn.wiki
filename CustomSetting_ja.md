@@ -26,7 +26,7 @@ Explorer="+^{e}"
 
 "+" はShiftキー、"^" はCtrlキーを示します。また、{}でくくられたアルファベットはそのアルファベットキーを示します。 上記の例では、更新コマンド(Update)は"Shift"キー、"Ctrl"キー、"u"キーを同時に押すと実行されます。
 
-キーの表記については [dev\_ExcelOnKey](Developers/dev_ExcelOnKey.md) をご参照ください。
+キーの表記については [dev\_ExcelOnKey](Developers/dev_ExcelOnKey) をご参照ください。
 
 不要なショートカットキー割り当ては削除するか、コメントアウトしてください。コメントアウトは行頭に";"を挿入してください。
 
