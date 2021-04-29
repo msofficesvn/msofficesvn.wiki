@@ -27,7 +27,7 @@ Explorer="+^{e}"
 
 "+" means Shift key and "^" means Ctrl key. The alphabet that is braced by {} means the alphabet key. In the above example, Update command is performed when the "Shift" key, "Ctrl" key and "u" keys are pressed at the same time.
 
-Refer to [dev\_ExcelOnKey](dev_ExcelOnKey.md) about key notation.
+Refer to [dev\_ExcelOnKey](Developers/dev_ExcelOnKey.md) about key notation.
 
 If you don't wish to assign some shortcut keys, remove them or comment them out. Insert the ";" at the top of the line to comment it out.
 
@@ -73,7 +73,7 @@ Assign shortcut key codes to <Command Name><No.> keys.
 | Ctrl | 512 |
 | u | 85 |
 
-Refer to [dev\_WordKeyCode](dev_WordKeyCode.md) about key code.
+Refer to [dev\_WordKeyCode](Developers/dev_WordKeyCode.md) about key code.
 
 If you don't wish to assign some shortcut keys, remove them or comment them out. Insert the ";" at the top of the line to comment it out.
 
