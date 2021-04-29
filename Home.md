@@ -6,21 +6,6 @@ Thanks to the MSOfficeSVN package, you can now easily version-control your MS Of
 MSOfficeSVN is based on [TortoiseSVN](https://tortoisesvn.net/), an established Subversion client for Windows.
 
 
-## Screenshots of the available packages
-
-edition | screenshot
---- | ---
-Excel 2016 (EN) | ![Excel 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_excel2016.png)
-PowerPoint 2016 (EN) | ![PowerPoint 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_powerpoint2016.png)
-Word 2016 (EN) | ![Word 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_word2016.png)
-Word 2007 (EN) | ![Word 2007 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/wd2007menu.jpg)
-Excel 2007 (EN) | ![Excel 2007 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/xl2007menu.jpg)
-Word 2007 (JA) | ![Word 2007 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/wd2007menu.jpg)
-Excel 2007 (JA) | ![Excel 2007 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/xl2007menu.jpg)
-Word 97 (JA) | ![Word 97 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/wd97menu.jpg)
-Excel 97 (JA) | ![Excel 97 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/xl97menu.jpg)
-
-
 ## Operating environment
 
 The latest version is expected to work with:
@@ -33,7 +18,7 @@ The latest version is expected to work with:
 
 ## Installation and Uninstallation
 
-Please refer to the [dedicated install/uninstall page](https://github.com/msofficesvn/msofficesvn/wiki/Install.md).
+Please refer to the [dedicated install/uninstall page](Install).
 
 
 ## Functional overview
@@ -53,7 +38,7 @@ The add-ins can apply the following commands to the active workbook and document
 * SVN Delete
 * Open Explorer
 
-In the case of `Update`, `Get lock`, `Commit` and `Release lock`, the active document or book is first closed then reopen after having applied the SVN command in order to refresh the document status.
+Regarding `Update`, `Get lock`, `Commit` and `Release lock`, the active document or book is first closed then reopen after having applied the SVN command in order to refresh the document status.
 
 `Open Explorer` opens the Windows Explorer and selects the active document or book.
 
@@ -78,7 +63,7 @@ For versions where Office 2003 and older is supported (no ribbon), we provide a 
 ### Shortcut keys
 
 Shortcut keys are assigned by default for the Subversion commands.\
-You may [edit the shortcuts mapping](https://github.com/msofficesvn/msofficesvn/wiki/CustomSetting.md) if you want.
+You may [edit the shortcuts mapping](CustomSetting) if you want.
 
 
 ### Option settings
@@ -89,9 +74,24 @@ The following option settings are available.
 * Turn on/off closing and reopening the data file in performing commit command.
 * Turn on/off auto closing of the progress dialog box in the end of performing `Update`, `Commit`.
 
-Instructions for those settings to be edited are given by the [customization documentation page](https://github.com/msofficesvn/msofficesvn/wiki/CustomSetting.md).
+Instructions for those settings to be edited are given by the [customization documentation page](CustomSetting).
 
 
 ## Known limitations
 
 The add-ins apply the commands to only the active document or book, so you can't use it when you wish to edit multiple files and commit them at the same time to make a "change set".
+
+
+## Screenshots of the available packages
+
+edition | screenshot
+--- | ---
+Excel 2016 (EN) | ![Excel 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_excel2016.png)
+PowerPoint 2016 (EN) | ![PowerPoint 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_powerpoint2016.png)
+Word 2016 (EN) | ![Word 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_word2016.png)
+Word 2007 (EN) | ![Word 2007 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/wd2007menu.jpg)
+Excel 2007 (EN) | ![Excel 2007 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/xl2007menu.jpg)
+Word 2007 (JA) | ![Word 2007 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/wd2007menu.jpg)
+Excel 2007 (JA) | ![Excel 2007 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/xl2007menu.jpg)
+Word 97 (JA) | ![Word 97 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/wd97menu.jpg)
+Excel 97 (JA) | ![Excel 97 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/xl97menu.jpg)
