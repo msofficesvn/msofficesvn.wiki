@@ -18,7 +18,7 @@ The latest version is expected to work with:
 
 ## Installation and Uninstallation
 
-Please refer to the [dedicated install/uninstall page](Install).
+Please refer to the [dedicated install/uninstall page](https://github.com/msofficesvn/msofficesvn/wiki/Install).
 
 
 ## Functional overview
@@ -63,7 +63,7 @@ For versions where Office 2003 and older is supported (no ribbon), we provide a 
 ### Shortcut keys
 
 Shortcut keys are assigned by default for the Subversion commands.\
-You may [edit the shortcuts mapping](CustomSetting) if you want.
+You may [edit the shortcuts mapping](https://github.com/msofficesvn/msofficesvn/wiki/CustomSetting) if you want.
 
 
 ### Option settings
@@ -74,7 +74,7 @@ The following option settings are available.
 * Turn on/off closing and reopening the data file in performing commit command.
 * Turn on/off auto closing of the progress dialog box in the end of performing `Update`, `Commit`.
 
-Instructions for those settings to be edited are given by the [customization documentation page](CustomSetting).
+Instructions for those settings to be edited are given by the [customization documentation page](https://github.com/msofficesvn/msofficesvn/wiki/CustomSetting).
 
 
 ## Known limitations

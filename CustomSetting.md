@@ -28,7 +28,7 @@ Explorer="+^{e}"
 `+` means `Shift` key and `^` means `Ctrl` key. The alphabet that is braced by {} means the alphabet key.\
 In the above example, the `Update` command is triggered when the `Shift` key, `Ctrl` key and `u` keys are pressed at the same time.
 
-Refer to [dev\_ExcelOnKey](Developers/dev_ExcelOnKey) about key notation.
+Refer to [dev\_ExcelOnKey](https://github.com/msofficesvn/msofficesvn/wiki/dev_ExcelOnKey) about key notation.
 
 4. Re-start Excel and confirm that shortcut keys work.
 
@@ -68,7 +68,7 @@ In the above example, the `Update` command is triggered when the `Shift` key, `C
 | Ctrl | 512 |
 | u | 85 |
 
-Refer to [dev\_WordKeyCode](Developers/dev_WordKeyCode) about key codes.
+Refer to [dev\_WordKeyCode](https://github.com/msofficesvn/msofficesvn/wiki/dev_WordKeyCode) about key codes.
 
 4. Re-start Word and confirm that shortcut keys work.
 
