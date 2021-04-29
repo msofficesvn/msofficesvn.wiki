@@ -1,138 +1,97 @@
-# Microsoft Office (Excel, Word, PowerPoint) add-ins that assist document version control #
+# MSOfficeSVN user's documentation
 
-You can invoke TortoiseSVN commands from tool bar or ribbon interface of Microsoft Office .
+MSOfficeSVN is a set of add-ins for Microsoft Office Excel, Word and PowerPoint that assists for document version control through Subversion (SVN).\
+Thanks to the MSOfficeSVN package, you can now easily version-control your MS Office files right from the MS Office menu!
 
-[TortoiseSVN](http://tortoisesvn.net/downloads.html) is established version control software and useful for [version control of Microsoft Office documents](http://newgeeks.blogspot.jp/2006/08/word-document-management-using-svn.html).
+MSOfficeSVN is based on [TortoiseSVN](https://tortoisesvn.net/), an established Subversion client for Windows.
 
-**NOTE: ver.1.30 or later supports TortoiseSVN ver.1.7. or later**
 
-## Looks ##
+## Screenshots of the available packages
 
-They go like followings.
-Each commands can be invoked from the menu and the command bar.
+edition | screenshot
+--- | ---
+Excel 2016 (EN) | ![Excel 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_excel2016.png)
+PowerPoint 2016 (EN) | ![PowerPoint 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_powerpoint2016.png)
+Word 2016 (EN) | ![Word 2016 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/msofficesvn_word2016.png)
+Word 2007 (EN) | ![Word 2007 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/wd2007menu.jpg)
+Excel 2007 (EN) | ![Excel 2007 ribbon menu, English](https://github.com/msofficesvn/msofficesvn/raw/master/doc/en/xl2007menu.jpg)
+Word 2007 (JA) | ![Word 2007 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/wd2007menu.jpg)
+Excel 2007 (JA) | ![Excel 2007 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/xl2007menu.jpg)
+Word 97 (JA) | ![Word 97 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/wd97menu.jpg)
+Excel 97 (JA) | ![Excel 97 ribbon menu, Japanese](https://github.com/msofficesvn/msofficesvn/raw/master/doc/ja/xl97menu.jpg)
 
-> Word97 SR2
-<NO IMAGE>
 
-> Excel97 SR2
-<NO IMAGE>
+## Operating environment
 
-> Word2007
-![http://msofficesvn.googlecode.com/svn/branches/rb-1.2.x/2007orlater/msofficesvn_common/doc/en/wd2007menu.jpg](http://msofficesvn.googlecode.com/svn/branches/rb-1.2.x/2007orlater/msofficesvn_common/doc/en/wd2007menu.jpg)
+The latest version is expected to work with:
 
-> Excel2007
-![http://msofficesvn.googlecode.com/svn/branches/rb-1.2.x/2007orlater/msofficesvn_common/doc/en/xl2007menu.jpg](http://msofficesvn.googlecode.com/svn/branches/rb-1.2.x/2007orlater/msofficesvn_common/doc/en/xl2007menu.jpg)
+* Microsoft Windows OS (32bit, 64bit) where WSH is installed
+* Microsoft Office 97 to Office 2019
+* 64bit versions of MS Office
+* TortoiseSVN 1.7 and onwards
 
-## Operating Environment ##
 
-I guess that the add-ins work on the following environment.
+## Installation and Uninstallation
 
-  * Windows OS (32bit, 64bit) where WSH is installed.
-  * Microsoft Office97 to Office2010(32bit and maybe 64bit)
-  * TortoiseSVN must be installed.
+Please refer to the [dedicated install/uninstall page](https://github.com/msofficesvn/msofficesvn/wiki/Install.md).
 
-I tested on the following environment.
 
-  * Windows XP Professional (32bit), Windows7 Home Premium (64bit)
-  * Office97 SR2, Office2007(32bit), Office2010(32bit)
-  * TortoiseSVN ver.1.6, ver.1.7 (32bit/64bit, Subwcrev COM interface available version)
+## Functional overview
 
-## Installation and Uninstallation ##
-
-Please refer to [Installation/Uninstallation Page](Install.md).
-
-## Functional Overview ##
-
-### Commands ###
+### Commands
 
 The add-ins can apply the following commands to the active workbook and document.
 
-  * SVN Update
-  * SVN Get lock
-  * SVN Commit
-  * SVN Diff
-  * SVN Show log
-  * SVN Repo-browser
-  * SVN Release lock
-  * SVN Add
-  * SVN Delete
-  * Open Explorer
+* SVN Update
+* SVN Get lock
+* SVN Commit
+* SVN Diff
+* SVN Show log
+* SVN Repo-browser
+* SVN Release lock
+* SVN Add
+* SVN Delete
+* Open Explorer
 
-In the case of [Update](SVN.md), [Get lock](SVN.md), [Commit](SVN.md) and [Release lock](SVN.md), once the active document or book is closed, and the TortoiseSVN command is applied to it, and reopen it after.
+In the case of `Update`, `Get lock`, `Commit` and `Release lock`, the active document or book is first closed then reopen after having applied the SVN command in order to refresh the document status.
 
-[Explorer](Open.md) command open Explorer with selecting the active document or book, so you can use the other commands quickly that can't be invoked from the add-ins.
-
-### Features ###
-
-#### Auto-lock function prevents to start editing without updating and getting lock ####
-
-Have you ever had any troubles by editing Word and Excel files under svn control without updating and getting lock?
-Just add svn:needs-lock property to Word and Excel files. If you are going to edit the files, add-ins ask you whether get lock or not for the files. (PowerPoint add-in doesn't support auto-lock function.)
-
-Please refer to the following URL for svn:needs-lock property.
-
-http://tortoisesvn.net/docs/nightly/TortoiseSVN_en/tsvn-dug-locking.html
-
-#### Both tool bar and ribbon interface are supported ####
-
-These add-ins support tool bar for 2003 or older and ribbon interface for 2007 or later.
-
-#### Shortcut key ####
-
-Shortcut keys can be assigned to commands.
-
-#### Option Setting ####
-
-Following option settings are available.
-
-  * Turn on/off displaying a message asking data file saving in performing commands.
-  * Turn on/off closing and reopening the data file in performing commit command.
-  * Turn on/off auto closing of the progress dialog box in the end of performing [Update](SVN.md), [Commit](SVN.md).
+`Open Explorer` opens the Windows Explorer and selects the active document or book.
 
 
-_**NOTE**_
+### Needs-lock detection (a.k.a. Auto-lock feature)
 
-Customizations are needed for shortcut key assignment and option settings after installation. Please refer to [Customization](CustomSetting.md) for details.
+Binary files stored inside a Subversion repository usually get the `svn:needs-lock` property. This forces the user to take an exclusive lock on a file before editing it, thus avoiding conflicts of two or more people working on the same file at the same time.\
+http://svnbook.red-bean.com/en/1.8/svn.advanced.locking.html
+
+As a consequence, TortoiseSVN applies a Read-only file-system flag on each file that has the `svn:needs-lock` property.\
+https://tortoisesvn.net/docs/release/TortoiseSVN_en/tsvn-dug-locking.html
+
+In MSOfficeSVN, we detect the `svn:needs-lock` and offer the possibility to take the lock on the file and make it writable. This is a way to avoid making modifications on a file you won't be able to save in the end.
 
 
-## Merit and Demerit ##
+### Ribbon interface and Tool bar support
 
-Merit
+This set of add-ins supports the ribbon interface of Office 2007 and newer.\
+For versions where Office 2003 and older is supported (no ribbon), we provide a Tool bar instead.
 
-  * It's take some time especially in narrow screen that you open Explorer and select the editing file and apply the TortoiseSVN command to it. This add-in helps that operation. For example, when you make documents by try and error, you may wish to see the difference between original document and current one frequently. You can see it by just clicking [Diff](Diff.md) button when you edit the document.
-  * You can avoid committing or getting lock without saving and closing during editing the file.
 
-Demerit
+### Shortcut keys
 
-  * The add-ins apply the commands to only the active document or book, so you can't use it when you wish to edit multiple files and commit them at the same time to make a "change set".
+Shortcut keys are assigned by default for the Subversion commands.\
+You may [edit the shortcuts mapping](https://github.com/msofficesvn/msofficesvn/wiki/CustomSetting.md) if you want.
 
-## Tutorial ##
 
-<NOT CREATED YET>
+### Option settings
 
-## License ##
+The following option settings are available.
 
-Please use these programs under GNU General Public License v2.
+* Turn on/off displaying a message asking data file saving while performing a command.
+* Turn on/off closing and reopening the data file in performing commit command.
+* Turn on/off auto closing of the progress dialog box in the end of performing `Update`, `Commit`.
 
-## How and Why ##
-I've been using Subversion for document management. I thought that it was convenient if I could control the version of Word and Excel data files while I edit them. So, I had been looking for such programs and had found the followings.
+Instructions for those settings to be edited are given by the [customization documentation page](https://github.com/msofficesvn/msofficesvn/wiki/CustomSetting.md).
 
-Excel
 
-http://dkiroku.com/2005-07-01-11.html
+## Known limitations
 
-Word
-
-http://www.nekoconeko.com/~nagamori/wordsvn/
-
-But, these programs work not well on MS-Office97 SR2 that I use and they don't support lock functions. Lock functions are required when you share and edit binary data files in cooperation with others. So, I modified them.
-
-## Acknowledgment ##
-
-I appreciate Mr. Osamu OKANO and Mr. Kazuyuki NAGAMORI, who created original programs and opened their source code to public.
-
-## Contact ##
-
-If you have some comments about these programs, e-mail me.
-
-Koki Yamamoto <kokiya@gmail.com>
+The add-ins apply the commands to only the active document or book, so you can't use it when you wish to edit multiple files and commit them at the same time to make a "change set".
