@@ -1,1 +1,1 @@
-Content moved to: https://github.com/msofficesvn/msofficesvn/wiki/Home_ja.md
+Content moved to: https://github.com/msofficesvn/msofficesvn/blob/master/README_ja.md

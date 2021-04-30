@@ -1,1 +1,1 @@
-Content moved to: https://github.com/msofficesvn/msofficesvn/wiki/
+Content moved to: https://github.com/msofficesvn/msofficesvn/blob/master/README.md
